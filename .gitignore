@@ -110,3 +110,8 @@ InitTestScene*.unity*
 
 #Assets de terceros
 /Assets/AssetsExternos
+
+#OpenCode
+.opencode
+
+/docs
