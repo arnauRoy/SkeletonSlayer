@@ -48,7 +48,7 @@ public class EnemyDistance : Enemy
     protected override bool CanSeePlayer()//Comprueba con raycast si tiene vision del target
     {   
         Vector3 origin=transform.position;
-        Vector3 target=PlayerTarget.transform.position;
+        Vector3 target=CurrentTarget.transform.position;
 
         Vector3 direction=target-origin;
 
@@ -59,13 +59,13 @@ public class EnemyDistance : Enemy
 
     private void AimAtTarget()//Comprueba la direccion del player
     {
-        Vector3 direction=PlayerTarget.transform.position - weapon.transform.position;//Calcula la direccion al disparo, desde el origen hasta el player
+        Vector3 direction=CurrentTarget.transform.position - weapon.transform.position;//Calcula la direccion al disparo, desde el origen hasta el player
         transform.rotation=Quaternion.LookRotation(direction); 
         weapon.transform.rotation=Quaternion.LookRotation(direction);//Unity convierte ese vector en una rotación que hace que el eje forward del objeto apunte hacia esa dirección
     }
     protected override void Attack() 
     {
-        if (weapon == null || PlayerTarget==null) return;
+        if (weapon == null || CurrentTarget==null) return;
         Agent.isStopped=true;
 
         if (Time.time >= aimAtTargetUpdate)//Cada cierto tiempo comprueba la direccion si no tendria aimbot

@@ -17,6 +17,8 @@ public class WaveSpawner : MonoBehaviour
     [SerializeField] Transform[] wayPoints;
 
     [SerializeField] private Wave[] waves;
+    [SerializeField] private List<Entity> targets;
+
     //----------------Waves----------------
     [SerializeField] private float timeBetweenWaves=20f;
     public event Action<int,int> WaveStarted;          // (oleada actual, total de oleadas)    public event Action<int>     EnemiesAliveChanged;  // (vivos)
@@ -67,7 +69,7 @@ public class WaveSpawner : MonoBehaviour
 
         Enemy e=Instantiate(enemy,originSpawn,Quaternion.identity).GetComponentInChildren<Enemy>(); //Instanciacion del enemigo
 
-        AssignWaypoints(e);
+        InitializeEnemy(e,targets);
 
         enemies.Add(e);
 
@@ -113,9 +115,9 @@ public class WaveSpawner : MonoBehaviour
 
     //----------------------Enemy----------------------
 
-    private void AssignWaypoints(Enemy e)
+    private void InitializeEnemy(Enemy e, List<Entity> targets)
     {
-        e.Initialize(wayPoints);
+        e.Initialize(wayPoints,targets);
     }
 
     private void HandleEnemyDead(Entity e)

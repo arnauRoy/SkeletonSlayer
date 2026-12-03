@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
     public abstract class Enemy : Entity
@@ -43,21 +44,20 @@ using UnityEngine.AI;
         private float nextPathUpdate=0;
         [SerializeField] private float attackRange=2f;
         private float DistanceToChangeWayPoint=2f;
-        private Player player;
-
         private Vector3 investigatePosition;
 
-
-        
-        //Constructor
+//------------------------------States/Movements/Attack--------------------------------
+        [SerializeField]private List<Entity> targets;
+        private Entity currentTarget;
 
         protected virtual void Awake()
         {
             reward = Random.Range(rewardMin, rewardMax + 1);
         }
-        public void Initialize(Transform[] wayPoints)
+        public void Initialize(Transform[] wayPoints, List<Entity> targets)
         {
             this.wayPoints=wayPoints;
+            this.targets=targets;
 
         }
 
@@ -65,13 +65,12 @@ using UnityEngine.AI;
         {   
             collider=GetComponentInChildren<Collider>();
             navMeshAgent=GetComponent<NavMeshAgent>();
-            player=FindAnyObjectByType<Player>();
-            enemyAnimator=GetComponent<EnemyAnimator>();
+            if(enemyAnimator==null)enemyAnimator=GetComponent<EnemyAnimator>();
 
 
-            if (player == null||enemyAnimator==null)//Si no encuentra al player desactivamos los update
+            if (enemyAnimator==null)//Si no encuentra al player desactivamos los update
             {
-                Debug.LogWarning("No se ha encontrado ningun jugador o componente animator",this);
+                Debug.LogWarning("No se ha encontrado ningun componente animator",this);
                 enabled = false;
                 return;
             }
@@ -127,25 +126,59 @@ using UnityEngine.AI;
         enemyAnimator.SetState(stateEnemy);
         
     }
+
+    private Entity GetClosestTarget()//recorre el array de targets y devuelve el mas cercano
+    {
+        if (targets == null || targets.Count == 0) return null;
+
+        Entity closest = null;
+        float minSqrDistance = Mathf.Infinity;
+
+        for (int i = 0; i < targets.Count; i++)
+        {
+            Entity candidate = targets[i];
+            if (candidate == null || candidate.IsDead) continue;
+
+            float sqrDist = (candidate.transform.position - transform.position).sqrMagnitude;
+            if (sqrDist < minSqrDistance)
+            {
+                minSqrDistance = sqrDist;
+                closest = candidate;
+            }
+        }
+
+        return closest;
+    }
     protected  void UpdateState()
     {
-        if(StateEnemy==EnemyState.Dead||player==null) return;  
+        if(StateEnemy==EnemyState.Dead||targets==null||targets.Count<=0) return;  
 
-            float DistanceFromPlayer=CalculateDistanceFromAPoint(PlayerTarget.transform);
             if(Time.time>=NextPathUpdate){
-                if(DistanceFromPlayer<= AttackRange&&CanSeePlayer()){
-                    ChangeState(EnemyState.Attack);                              
-                }
-                else if (DistanceFromPlayer<=RangeDetection)
-                {
-                    ChangeState(EnemyState.Chasing);
-                }
-                else if (stateEnemy != EnemyState.Investigating)
-                {
-                    ChangeState(EnemyState.Patrol);                              
 
-                    
+                currentTarget=GetClosestTarget();
+                if (currentTarget == null)
+                {
+                    if (stateEnemy != EnemyState.Investigating)
+                    ChangeState(EnemyState.Patrol);
                 }
+                else
+                {
+                    float DistanceFromTarget=CalculateDistanceFromAPoint(currentTarget.transform);
+                    
+                    if(DistanceFromTarget<= AttackRange&&CanSeePlayer()){
+                        ChangeState(EnemyState.Attack);                              
+                    }
+                    else if (DistanceFromTarget<=RangeDetection)
+                    {
+                        ChangeState(EnemyState.Chasing);
+                    }
+                    else if (stateEnemy != EnemyState.Investigating)
+                    {
+                        ChangeState(EnemyState.Patrol);                              
+
+                        
+                    }
+                }       
                 NextPathUpdate=Time.time+UpdatePathRate;
             }   
     }
@@ -198,8 +231,10 @@ using UnityEngine.AI;
         }
         private void Chasing()
         {   
+            if (currentTarget == null || currentTarget.IsDead) return;
+
             navMeshAgent.isStopped=false;
-            navMeshAgent.destination=player.transform.position;
+            navMeshAgent.destination=currentTarget.transform.position;
             navMeshAgent.stoppingDistance = attackRange * 0.8f;
             navMeshAgent.speed=chasingSpeed;
             
@@ -210,10 +245,10 @@ using UnityEngine.AI;
 
         public void TakeDamagePlayer()
         {
-            if (IsDead || player == null || player.IsDead) return;
-            if (CalculateDistanceFromAPoint(player.transform) > attackRange) return;
+            if (IsDead || currentTarget == null || currentTarget.IsDead) return;
+            if (CalculateDistanceFromAPoint(currentTarget.transform) > attackRange) return;
 
-            player.TakeDamage(damage,transform.position);
+            currentTarget.TakeDamage(damage,transform.position);
         }
         
 
@@ -287,14 +322,14 @@ using UnityEngine.AI;
             get{return attackRange;}
         }
 
+        public Entity CurrentTarget
+        {
+            get{return currentTarget;}
+        }
+
         public float RangeDetection
         {
             get {return rangeDetection;}   
-        }
-
-        public Player PlayerTarget
-        {
-            get{return player;}
         }
 
         public float NextPathUpdate

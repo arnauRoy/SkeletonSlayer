@@ -10090,6 +10090,9 @@ MonoBehaviour:
   - meleeCount: 15
     distanceCount: 13
     spawnInterval: 2
+  targets:
+  - {fileID: 1947051679}
+  - {fileID: 1126035346}
   timeBetweenWaves: 10
 --- !u!1 &380063679
 GameObject:
