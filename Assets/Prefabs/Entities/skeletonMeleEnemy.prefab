@@ -428,11 +428,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMele
   health: 100
   maxHealth: 100
+  maxShield: 0
+  shield: 0
   rangeDetection: 10
   damage: 20
   chasingSpeed: 7
   patrolingSpeed: 5
+  investigatingSpeed: 2
   enemyAnimator: {fileID: 8189859870101317755}
+  rewardMin: 5
+  rewardMax: 10
   wayPoints:
   - {fileID: 0}
   - {fileID: 0}

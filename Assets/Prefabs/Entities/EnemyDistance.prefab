@@ -210,16 +210,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDistance
   health: 100
   maxHealth: 100
+  maxShield: 0
+  shield: 0
   rangeDetection: 30
   damage: 20
   chasingSpeed: 5
   patrolingSpeed: 7
-  StoppingDistance: 0
+  investigatingSpeed: 2
+  enemyAnimator: {fileID: 0}
+  rewardMin: 5
+  rewardMax: 10
   wayPoints:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
-  attackRate: 3
   attackRange: 8
   weaponModel: {fileID: 6114987165718252357, guid: b706466504902f64986933da02fde11a, type: 3}
   weaponHolder: {fileID: 2655917463805333080}
