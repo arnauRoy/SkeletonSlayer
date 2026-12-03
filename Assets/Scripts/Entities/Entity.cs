@@ -22,6 +22,9 @@ public class Entity : MonoBehaviour
     public event Action<Entity,Vector3>Damaged;
     
     private bool isDead=false;
+
+    [SerializeField] private Team team = Team.Ally;
+    public Team EntityTeam => team;
    
    public void TakeDamage(int damage, Vector3 source)
 {

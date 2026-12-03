@@ -10078,8 +10078,8 @@ MonoBehaviour:
   - {fileID: 152784546}
   - {fileID: 1126035345}
   waves:
-  - meleeCount: 1
-    distanceCount: 2
+  - meleeCount: 0
+    distanceCount: 1
     spawnInterval: 1
   - meleeCount: 8
     distanceCount: 9
@@ -23385,7 +23385,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89a5f3b6e142acbe483be4edbe0be2c6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  player: {fileID: 1947051679}
+  criticalEntities:
+  - {fileID: 1947051679}
+  - {fileID: 1126035346}
   spawner: {fileID: 376772784}
   endDelay: 0.5
 --- !u!1001 &957012478
@@ -26872,7 +26874,7 @@ GameObject:
   - component: {fileID: 1126035348}
   - component: {fileID: 1126035347}
   - component: {fileID: 1126035346}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Totem
   m_TagString: Untagged
   m_Icon: {fileID: 0}

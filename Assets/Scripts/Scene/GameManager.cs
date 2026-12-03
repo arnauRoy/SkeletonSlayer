@@ -4,12 +4,12 @@ using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {   
-    [SerializeField] private Player player;
+    [SerializeField] private List<Entity> criticalEntities;
     [SerializeField] private WaveSpawner spawner;
 
     [SerializeField] private float endDelay = 0f;
     private bool gameEnded;
-    private void HandlePlayerDead(Entity e)
+    private void HandleLoseGame(Entity e)
     {
         if (gameEnded) return;
         spawner.StopWaves();
@@ -19,16 +19,37 @@ public class GameManager : MonoBehaviour
 
     void OnEnable()
     {   
-        if(player==null||spawner==null)return;
-        player.Died+=HandlePlayerDead;
+        EnableCriticalEntities();
+
+        if(spawner==null)return;
         spawner.WavesCompleted+=LoadWinScene;
+    }
+
+    void EnableCriticalEntities()
+    {   
+        if(criticalEntities==null||criticalEntities.Count<=0)return;
+
+        foreach(Entity e in criticalEntities)
+        {
+            e.Died+=HandleLoseGame;
+        }
     }
 
     void OnDisable()
     {   
-        player.Died-=HandlePlayerDead;
+        DisableCriticalEntities();
         spawner.WavesCompleted-=LoadWinScene;
     }
+    void DisableCriticalEntities()
+    {   
+        if(criticalEntities==null||criticalEntities.Count<=0)return;
+
+        foreach(Entity e in criticalEntities)
+        {
+            e.Died-=HandleLoseGame;
+        }
+    }
+
 
     public void LoadWinScene()
     {

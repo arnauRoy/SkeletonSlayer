@@ -430,6 +430,7 @@ MonoBehaviour:
   maxHealth: 100
   maxShield: 0
   shield: 0
+  team: 1
   rangeDetection: 10
   damage: 20
   chasingSpeed: 7
@@ -443,6 +444,7 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   attackRange: 3
+  targets: []
   attackRate: 1
 --- !u!195 &6864223735827420496
 NavMeshAgent:

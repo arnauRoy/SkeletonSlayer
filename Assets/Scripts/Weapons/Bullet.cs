@@ -1,4 +1,3 @@
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class Bullet : MonoBehaviour
@@ -7,12 +6,12 @@ public class Bullet : MonoBehaviour
 
     [SerializeField] private int damage;
     private Vector3 shotOrigin;
-
+    private Team ownerTeam;
     public void Initialize(Entity owner, int damage)
     {
         this.damage = damage;
         shotOrigin = owner.transform.position;   // se guarda ahora: el dueño se moverá después
-
+        ownerTeam=owner.EntityTeam;
         Collider bulletCollider = GetComponentInChildren<Collider>();
 
         foreach (Collider c in owner.GetComponentsInChildren<Collider>())//Por cada componente con collider en el owner lo ignora en la collision
@@ -31,8 +30,12 @@ public class Bullet : MonoBehaviour
             
             if (collision.gameObject.TryGetComponent<Entity>(out Entity entity))
             {
-                entity.TakeDamage(damage,shotOrigin);
-                Destroy(gameObject);
+                if (ownerTeam != entity.EntityTeam)
+                {
+                    entity.TakeDamage(damage,shotOrigin);
+                    Destroy(gameObject);
+                }
+              
             }
         }
     }

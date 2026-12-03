@@ -469,6 +469,7 @@ MonoBehaviour:
   maxHealth: 100
   maxShield: 0
   shield: 0
+  team: 1
   rangeDetection: 10
   damage: 20
   chasingSpeed: 7
@@ -482,6 +483,7 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   attackRange: 8
+  targets: []
   weaponModel: {fileID: 6114987165718252357, guid: b706466504902f64986933da02fde11a, type: 3}
   weaponHolder: {fileID: 1847569872408372950}
   obstacleMask:
