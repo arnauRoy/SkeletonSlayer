@@ -11,9 +11,20 @@ public class PurchasePoint : MonoBehaviour
 
     public bool purchasedFailedByFounds=false;
 
+    private IPurchaseValidator validator;
+
+    void Awake()
+    {
+        validator=GetComponent<IPurchaseValidator>();
+    }
     public bool TryBuy()
     {   
         if (offer == null || IsSoldOut) return false;
+        
+        if(validator!=null && !validator.CanAcceptOffer(offer.amount))
+        {
+            return false;
+        }
 
         if (GameSession.Instance == null)
         {

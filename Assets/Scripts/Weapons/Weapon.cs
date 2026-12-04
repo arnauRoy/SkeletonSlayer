@@ -38,6 +38,8 @@ public class Weapon : MonoBehaviour
 
     private bool infiniteAmmo=false;
 
+    public bool IsAmmoFull=>ammo>=maxAmmo;
+
     //---------------[Animator]---------------
     [SerializeField]private WeaponAnimator weaponAnimator;
 

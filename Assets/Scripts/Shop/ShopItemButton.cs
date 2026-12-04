@@ -66,7 +66,7 @@ public class ShopItemButton : MonoBehaviour
     private void onMaxAmount()
     {
         if(errorBuyText==null)return;
-        StartCoroutine(SetFailedText("Max amoun reached"));
+        StartCoroutine(SetFailedText("Max amount reached"));
     }
 
     private IEnumerator SetFailedText(string text)
