@@ -132,7 +132,7 @@ using UnityEngine.AI;
         if (targets == null || targets.Count == 0) return null;
 
         Entity closest = null;
-        float minSqrDistance = Mathf.Infinity;
+        float minSqrDistance = Mathf.Infinity;//constante que representa el infinito positivo
 
         for (int i = 0; i < targets.Count; i++)
         {
@@ -140,6 +140,9 @@ using UnityEngine.AI;
             if (candidate == null || candidate.IsDead) continue;
 
             float sqrDist = (candidate.transform.position - transform.position).sqrMagnitude;
+            //sqrMagnitude nos da la distancia del enemigo al cuadrado
+            //Nos dice cual esta mas cerca sin calcular raiz cuadrada que es mas costoso en calculo
+            //No es la distancia real
             if (sqrDist < minSqrDistance)
             {
                 minSqrDistance = sqrDist;

@@ -7,7 +7,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private List<Entity> criticalEntities;
     [SerializeField] private WaveSpawner spawner;
 
-    [SerializeField] private float endDelay = 0f;
+    [SerializeField] private float endDelay = 4f;
     private bool gameEnded;
     private void HandleLoseGame(Entity e)
     {
@@ -38,7 +38,7 @@ public class GameManager : MonoBehaviour
     void OnDisable()
     {   
         DisableCriticalEntities();
-        spawner.WavesCompleted-=LoadWinScene;
+        if(spawner!=null)spawner.WavesCompleted-=LoadWinScene;
     }
     void DisableCriticalEntities()
     {   
