@@ -16,4 +16,4 @@ MonoBehaviour:
   cost: 10
   oneTimePurchase: 0
   item: {fileID: 0}
-  amount: 1
+  amount: 20

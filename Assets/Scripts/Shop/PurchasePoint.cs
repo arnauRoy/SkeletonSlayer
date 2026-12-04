@@ -5,7 +5,7 @@ public class PurchasePoint : MonoBehaviour
 {
     [SerializeField]private ShopOffer offer;
     private bool purchased=false;
-    [SerializeField] private UnityEvent onPurchased;
+    [SerializeField] private UnityEvent<int> onPurchased;
     public ShopOffer Offer => offer;
     public bool IsSoldOut => offer != null && offer.oneTimePurchase && purchased;
 
@@ -47,7 +47,7 @@ public class PurchasePoint : MonoBehaviour
         }
         purchasedFailedByFounds=false;
         purchased=true;
-        onPurchased?.Invoke();
+        onPurchased?.Invoke(offer.amount);
 
         return true;
         
