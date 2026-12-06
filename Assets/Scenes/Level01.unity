@@ -3027,6 +3027,17 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -5094878184437843828, guid: 22277f9c8cc710f40b993b2eb44a0126, type: 3}
+--- !u!114 &122852174 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 305602854237307818, guid: 44120dec74080ce28bf02c34b52345c9, type: 3}
+  m_PrefabInstance: {fileID: 3907380668979919722}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cecca787a20ae6c109b59ff2459863d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AmmoValidator
 --- !u!1001 &134366743
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -42245,12 +42256,16 @@ PrefabInstance:
       objectReference: {fileID: 1105785969}
     - target: {fileID: 302445829417805825, guid: 44120dec74080ce28bf02c34b52345c9, type: 3}
       propertyPath: m_VersionIndex
-      value: 1273
+      value: 1276
       objectReference: {fileID: 0}
     - target: {fileID: 305602854237307818, guid: 44120dec74080ce28bf02c34b52345c9, type: 3}
       propertyPath: weapon
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 305602854237307818, guid: 44120dec74080ce28bf02c34b52345c9, type: 3}
+      propertyPath: weaponHolder
+      value: 
+      objectReference: {fileID: 2034976240}
     - target: {fileID: 733752696481352110, guid: 44120dec74080ce28bf02c34b52345c9, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -42285,7 +42300,7 @@ PrefabInstance:
       objectReference: {fileID: 250427322}
     - target: {fileID: 1832146231293901007, guid: 44120dec74080ce28bf02c34b52345c9, type: 3}
       propertyPath: m_VersionIndex
-      value: 2124
+      value: 2127
       objectReference: {fileID: 0}
     - target: {fileID: 2174614777878009489, guid: 44120dec74080ce28bf02c34b52345c9, type: 3}
       propertyPath: onPurchased.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -42301,7 +42316,7 @@ PrefabInstance:
       objectReference: {fileID: 1182872245}
     - target: {fileID: 2847053695628513490, guid: 44120dec74080ce28bf02c34b52345c9, type: 3}
       propertyPath: m_VersionIndex
-      value: 2128
+      value: 2131
       objectReference: {fileID: 0}
     - target: {fileID: 3167682109849871598, guid: 44120dec74080ce28bf02c34b52345c9, type: 3}
       propertyPath: m_Mesh
@@ -42313,7 +42328,7 @@ PrefabInstance:
       objectReference: {fileID: 899538071}
     - target: {fileID: 3219996197404743847, guid: 44120dec74080ce28bf02c34b52345c9, type: 3}
       propertyPath: m_VersionIndex
-      value: 2435
+      value: 2438
       objectReference: {fileID: 0}
     - target: {fileID: 3447653151083259603, guid: 44120dec74080ce28bf02c34b52345c9, type: 3}
       propertyPath: m_Mesh
@@ -42329,7 +42344,7 @@ PrefabInstance:
       objectReference: {fileID: 1659103183}
     - target: {fileID: 4490612439884493052, guid: 44120dec74080ce28bf02c34b52345c9, type: 3}
       propertyPath: m_VersionIndex
-      value: 5794
+      value: 5797
       objectReference: {fileID: 0}
     - target: {fileID: 5047924088116536445, guid: 44120dec74080ce28bf02c34b52345c9, type: 3}
       propertyPath: nameText
@@ -42352,8 +42367,20 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1573476206}
     - target: {fileID: 5912428668478995178, guid: 44120dec74080ce28bf02c34b52345c9, type: 3}
+      propertyPath: onPurchased.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5912428668478995178, guid: 44120dec74080ce28bf02c34b52345c9, type: 3}
       propertyPath: onPurchased.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
+      objectReference: {fileID: 122852174}
+    - target: {fileID: 5912428668478995178, guid: 44120dec74080ce28bf02c34b52345c9, type: 3}
+      propertyPath: onPurchased.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: GiveAmmoToCurrentWeapon
+      objectReference: {fileID: 0}
+    - target: {fileID: 5912428668478995178, guid: 44120dec74080ce28bf02c34b52345c9, type: 3}
+      propertyPath: onPurchased.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: AmmoValidator, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 6860462541319290674, guid: 44120dec74080ce28bf02c34b52345c9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -42481,7 +42508,7 @@ PrefabInstance:
       objectReference: {fileID: 563370795}
     - target: {fileID: 8173988123975451207, guid: 44120dec74080ce28bf02c34b52345c9, type: 3}
       propertyPath: m_VersionIndex
-      value: 2128
+      value: 2131
       objectReference: {fileID: 0}
     - target: {fileID: 8215657117627572239, guid: 44120dec74080ce28bf02c34b52345c9, type: 3}
       propertyPath: m_Mesh
@@ -42489,7 +42516,7 @@ PrefabInstance:
       objectReference: {fileID: 1573476206}
     - target: {fileID: 8215657117627572239, guid: 44120dec74080ce28bf02c34b52345c9, type: 3}
       propertyPath: m_VersionIndex
-      value: 1273
+      value: 1276
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
