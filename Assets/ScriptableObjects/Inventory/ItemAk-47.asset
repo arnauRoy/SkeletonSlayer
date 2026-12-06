@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d34457988d79f4ab84f4e1cf26ea03a, type: 3}
+  m_Name: ItemAk-47
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  id: 2
+  displayName: Ak-47
+  icon: {fileID: -3775021663369830229, guid: 648320019310ddbd787c05f62efd013f, type: 3}
+  maxStack: 1
+  prefab: {fileID: 7961654996773063175, guid: a0b88681c57c32b16b9ed3796a752820, type: 3}

@@ -97,7 +97,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: c588de1bd0ae27543958b38850e54921, type: 2}
     - target: {fileID: 919132149155446097, guid: 33269b2b610f4c245a712795c1927939, type: 3}
       propertyPath: m_Name
-      value: assault1
+      value: Ak-47
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -132,14 +132,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c69943386b94e7ba9202ca49146bd04, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Weapon
-  ownerCollider: {fileID: 0}
+  owner: {fileID: 0}
   origin: {fileID: 0}
   spawnPoint: {fileID: 4294495768079537944}
   bullet: {fileID: 1790383090837439569, guid: b7e6f8d06153b805891e3bc03631ce82, type: 3}
-  damage: 20
+  damage: 15
   maxDistance: 15
   ammo: 120
-  maxAmmoInCharger: 7
-  ammoInMagazine: 7
+  maxAmmoInCharger: 30
+  ammoInMagazine: 30
   maxAmmo: 300
   bulletSpeed: 60
+  shootRate: 0.25
+  weaponAnimator: {fileID: 0}

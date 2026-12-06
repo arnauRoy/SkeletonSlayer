@@ -4079,9 +4079,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1789908563}
     - target: {fileID: 4941235306145028724, guid: a0b88681c57c32b16b9ed3796a752820, type: 3}
+      propertyPath: damage
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 4941235306145028724, guid: a0b88681c57c32b16b9ed3796a752820, type: 3}
       propertyPath: origin
       value: 
       objectReference: {fileID: 639849549}
+    - target: {fileID: 4941235306145028724, guid: a0b88681c57c32b16b9ed3796a752820, type: 3}
+      propertyPath: shootRate
+      value: 0.35
+      objectReference: {fileID: 0}
     - target: {fileID: 4941235306145028724, guid: a0b88681c57c32b16b9ed3796a752820, type: 3}
       propertyPath: ammoInMagazine
       value: 30
@@ -4152,6 +4160,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7293205375630643389, guid: a0b88681c57c32b16b9ed3796a752820, type: 3}
   m_PrefabInstance: {fileID: 687945839}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &687945841 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4941235306145028724, guid: a0b88681c57c32b16b9ed3796a752820, type: 3}
+  m_PrefabInstance: {fileID: 687945839}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c69943386b94e7ba9202ca49146bd04, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Weapon
 --- !u!1 &717086388
 GameObject:
   m_ObjectHideFlags: 0
@@ -4333,6 +4352,7 @@ GameObject:
   - component: {fileID: 783460743}
   - component: {fileID: 783460742}
   - component: {fileID: 783460746}
+  - component: {fileID: 783460747}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -4438,9 +4458,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f3330bb133ebf1a49f7335d4d009535, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hud
-  weaponHud: {fileID: 0}
+  weaponHud: {fileID: 783460747}
   moneyHud: {fileID: 0}
   shopPanel: {fileID: 0}
+--- !u!114 &783460747
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 783460741}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1251504862c95cdcb5bf5b4afd7c4f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponHud
+  weapon: {fileID: 687945841}
+  totalAmmoText: {fileID: 1695202420}
+  ammoInMagazineText: {fileID: 376935710}
+  crossHair: {fileID: 1493346159}
+  grenadeCountText: {fileID: 0}
+  grenadeData: {fileID: 0}
+  grenadeIcon: {fileID: 0}
 --- !u!43 &797071804
 Mesh:
   m_ObjectHideFlags: 0

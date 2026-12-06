@@ -127,7 +127,7 @@ public class PlayerController : MonoBehaviour
             if (rechargeAction.action != null && rechargeAction.action.WasPressedThisFrame())
                 weapon.Recharge();
 
-            if (shootAction.action != null && shootAction.action.WasPressedThisFrame())
+            if (shootAction.action != null && shootAction.action.IsPressed())
                 weapon.Shoot();
         }
     }

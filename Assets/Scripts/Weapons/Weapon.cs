@@ -5,14 +5,18 @@ using System;
 public class Weapon : MonoBehaviour
 { 
 
+    [Header("Owner and positions")]
     [SerializeField] private Entity owner;
     //---------------Posiciones---------------
     [SerializeField] private Transform origin;
     [SerializeField] private Transform spawnPoint;
     
+    [Header("BulletPrefab")]
     
     //---------------Prefab bala---------------
     [SerializeField] private GameObject bullet;
+
+    [Header("WeaponStats")]
 
     //---------------[Stats del arma]---------------
     [SerializeField] private int damage=20;
@@ -28,9 +32,10 @@ public class Weapon : MonoBehaviour
     [SerializeField] private int maxAmmo=300;
 
     //---------------[Stats del disparo]---------------
+    [Header("ShootStats")]
 
     [SerializeField]private float bulletSpeed=60f;
-    private float shootRate=0.5f;
+    [SerializeField]private float shootRate=0.5f;
     private float shotRateTime=0;
 
     //Avisa sobre la accion los subscriptores pueden hacer cosas en funcion de eso
