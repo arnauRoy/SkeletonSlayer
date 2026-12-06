@@ -2517,6 +2517,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 427079111}
     - target: {fileID: 2118058139676725025, guid: 07b176f19a7b45447893ce5ab468919f, type: 3}
+      propertyPath: weapon
+      value: 
+      objectReference: {fileID: 2034976240}
+    - target: {fileID: 2118058139676725025, guid: 07b176f19a7b45447893ce5ab468919f, type: 3}
       propertyPath: holderGrenade
       value: 
       objectReference: {fileID: 2034976239}
@@ -2606,7 +2610,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 8210648635766992422, guid: 07b176f19a7b45447893ce5ab468919f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 509597229}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 6453052775639065360, guid: 07b176f19a7b45447893ce5ab468919f, type: 3}
       insertIndex: -1
@@ -11055,6 +11062,68 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: 7dca68918011bd644a4dc268eea79b44, type: 3}
+--- !u!1001 &509597228
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2034976239}
+    m_Modifications:
+    - target: {fileID: 5533328693917269245, guid: fa864bfa504c6b62dbd20ae73fc3ceb3, type: 3}
+      propertyPath: m_Name
+      value: M1911 Handgun_Black (Shooting)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5538584256696015499, guid: fa864bfa504c6b62dbd20ae73fc3ceb3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5538584256696015499, guid: fa864bfa504c6b62dbd20ae73fc3ceb3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5538584256696015499, guid: fa864bfa504c6b62dbd20ae73fc3ceb3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5538584256696015499, guid: fa864bfa504c6b62dbd20ae73fc3ceb3, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5538584256696015499, guid: fa864bfa504c6b62dbd20ae73fc3ceb3, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5538584256696015499, guid: fa864bfa504c6b62dbd20ae73fc3ceb3, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5538584256696015499, guid: fa864bfa504c6b62dbd20ae73fc3ceb3, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5538584256696015499, guid: fa864bfa504c6b62dbd20ae73fc3ceb3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5538584256696015499, guid: fa864bfa504c6b62dbd20ae73fc3ceb3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5538584256696015499, guid: fa864bfa504c6b62dbd20ae73fc3ceb3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: fa864bfa504c6b62dbd20ae73fc3ceb3, type: 3}
+--- !u!4 &509597229 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5538584256696015499, guid: fa864bfa504c6b62dbd20ae73fc3ceb3, type: 3}
+  m_PrefabInstance: {fileID: 509597228}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &513121980
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -35167,7 +35236,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1947051679}
         m_TargetAssemblyTypeName: Player, Assembly-CSharp
-        m_MethodName: recibeHealth
+        m_MethodName: RecibeHealth
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -39826,6 +39895,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponHolder
   weaponSocket: {fileID: 2034976239}
   startingWeaponPrefab: {fileID: 5533328693917269245, guid: fa864bfa504c6b62dbd20ae73fc3ceb3, type: 3}
+  currentPrefabWeapon: {fileID: 0}
 --- !u!1001 &2037930222
 PrefabInstance:
   m_ObjectHideFlags: 0

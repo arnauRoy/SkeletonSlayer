@@ -30,7 +30,7 @@ public class PlayerController : MonoBehaviour
     private bool requestJump;
 
     [Header("Weapons")] 
-    private WeaponHolder weapon;
+    [SerializeField]private WeaponHolder weaponHolder;
 
     [SerializeField] private GameObject grenade;
     [SerializeField] private float throwGrenadeForce=10f;
@@ -44,7 +44,7 @@ public class PlayerController : MonoBehaviour
     {
         movement = GetComponent<Movement>();
         look = GetComponent<Look>();
-        weapon= GetComponentInChildren<WeaponHolder>();
+        weaponHolder= GetComponentInChildren<WeaponHolder>();
     }
 
     private void Start()
@@ -122,13 +122,13 @@ public class PlayerController : MonoBehaviour
 
     private void HandleWeaponInput()
     {
-        if (weapon != null)
+        if (weaponHolder != null)
         {
             if (rechargeAction.action != null && rechargeAction.action.WasPressedThisFrame())
-                weapon.CurrentWeapon.Recharge();
+                weaponHolder.CurrentWeapon.Recharge();
 
             if (shootAction.action != null && shootAction.action.IsPressed())
-                weapon.CurrentWeapon.Shoot();
+                weaponHolder.CurrentWeapon.Shoot();
         }
     }
 
@@ -160,7 +160,7 @@ public class PlayerController : MonoBehaviour
     private void SetLookAndWeaponActive(bool isActive)
     {
         if (look != null) look.enabled = isActive;
-        if (weapon != null) weapon.enabled = isActive;
+        if (weaponHolder != null) weaponHolder.enabled = isActive;
 
         Cursor.lockState = isActive ? CursorLockMode.Locked : CursorLockMode.None;
         Cursor.visible = !isActive;
