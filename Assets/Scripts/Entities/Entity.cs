@@ -60,11 +60,11 @@ public class Entity : MonoBehaviour
     }
 }
 
-    public void recibeHealth(int hp)
+    public void RecibeHealth(int amount)
     {
-        if(isDead) return;
+        if(isDead || amount<=0) return;
         int healthNeeded=maxHealth-health;
-        int healthToCure=Math.Min(healthNeeded,hp);
+        int healthToCure=Math.Min(healthNeeded,amount);
 
         health+=healthToCure;
 
@@ -72,17 +72,13 @@ public class Entity : MonoBehaviour
         
     }
 
-    public void recibeShield(int shield)
-    {
-        if(IsDead) return;
-        int shieldNeeded=maxShield-shield;
-        int shieldToCure=Math.Min(shieldNeeded,shield);
+  public void RecibeShield(int amount)
+{
+    if (IsDead || amount <= 0) return;
 
-        shield+=shieldToCure;
-
-       ShieldUpdated?.Invoke(shield,maxShield);
-        
-    }
+    shield = Mathf.Clamp(shield + amount, 0, maxShield);
+    ShieldUpdated?.Invoke(shield, maxShield);
+}
 
     
 

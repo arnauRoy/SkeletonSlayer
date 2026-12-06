@@ -8,7 +8,7 @@ public class ShieldPickup : Pickup
     {
         if(player.Shield>=player.MaxShield)return;
 
-        player.recibeShield(amountShield);
+        player.RecibeShield(amountShield);
 
         base.collectPickup(player);
     }

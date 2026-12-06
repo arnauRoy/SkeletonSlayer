@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class HealthValidator : MonoBehaviour, IPurchaseValidator
 {
-    [SerializeField] private Player targetEntity;
+    [SerializeField] private Entity targetEntity;
     
     public bool CanAcceptOffer(int amount)
     {

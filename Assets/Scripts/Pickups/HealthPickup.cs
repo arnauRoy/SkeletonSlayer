@@ -8,7 +8,7 @@ public class HealthPickup : Pickup
     {
 
         if(player.Health>=player.MaxHealth) return;
-        player.recibeHealth(amountHealth);
+        player.RecibeHealth(amountHealth);
 
         base.collectPickup(player);
     }
