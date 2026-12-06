@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class WeaponHolder : MonoBehaviour
@@ -6,6 +7,8 @@ public class WeaponHolder : MonoBehaviour
     [SerializeField] private GameObject startingWeaponPrefab;
 
     private GameObject currentPrefabWeapon;
+
+    public event Action<Weapon> WeaponChanged;
 
 
     public Weapon CurrentWeapon { get; private set; }
@@ -31,5 +34,7 @@ public class WeaponHolder : MonoBehaviour
         currentPrefabWeapon.transform.localPosition = Vector3.zero;
         currentPrefabWeapon.transform.localRotation = Quaternion.identity;
         CurrentWeapon=currentPrefabWeapon.GetComponent<Weapon>();
+
+        WeaponChanged?.Invoke(CurrentWeapon);
     }
 }

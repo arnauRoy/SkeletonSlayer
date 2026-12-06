@@ -42829,6 +42829,10 @@ PrefabInstance:
       propertyPath: weapon
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 3087787272014955131, guid: 9671b753001df49e1ad4049798e558a1, type: 3}
+      propertyPath: weaponHolder
+      value: 
+      objectReference: {fileID: 2034976240}
     - target: {fileID: 4666706460588161766, guid: 9671b753001df49e1ad4049798e558a1, type: 3}
       propertyPath: m_Name
       value: Canvas-UI-Player

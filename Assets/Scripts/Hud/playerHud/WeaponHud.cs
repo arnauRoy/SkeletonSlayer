@@ -5,7 +5,9 @@ using TMPro;
 public class WeaponHud : MonoBehaviour
 {
     [Header("Weapon and Bullets")]
-    [SerializeField] private Weapon weapon;
+
+    [SerializeField] private WeaponHolder weaponHolder;
+    private Weapon weapon;
     [SerializeField] private TMP_Text totalAmmoText;
     [SerializeField] private TMP_Text ammoInMagazineText;
     [SerializeField] private RawImage crossHair;
@@ -17,13 +19,24 @@ public class WeaponHud : MonoBehaviour
     
     private Inventory playerInventory;
 
-
     //---------------Enables---------------
     private void OnEnable()
     {
         EnableGrenades();
+        EnableWeapon();
+    }
 
-        if(weapon!=null) weapon.AmmoUpdate+=UpdateAmmo;
+    private void EnableWeapon()
+    {
+        if(weaponHolder==null)return;
+
+        weaponHolder.WeaponChanged+=SetWeapon;
+
+        // Si el arma ya existía antes de activarse el HUD, la enganchamos directamente
+        if (weaponHolder.CurrentWeapon != null)
+        {
+            SetWeapon(weaponHolder.CurrentWeapon);
+        }
     }
 
     private void EnableGrenades()
@@ -46,10 +59,31 @@ public class WeaponHud : MonoBehaviour
 
     void OnDisable()
     {   
-        if(weapon==null)return;
-
-        weapon.AmmoUpdate-=UpdateAmmo;
+        DisableWeapon();
+        if(playerInventory!=null)playerInventory.Changed-=OnInventoryChanged;
         
+    }
+    private void DisableWeapon()
+    {
+        if (weaponHolder != null)weaponHolder.WeaponChanged-=SetWeapon;
+        if(weapon!=null)weapon.AmmoUpdate-=UpdateAmmo;
+    }
+
+    //Setters
+    private void SetWeapon(Weapon w)
+    {
+        // 1. Soltamos el arma anterior si la había
+        if (weapon != null)
+            weapon.AmmoUpdate -= UpdateAmmo;
+
+        weapon = w;
+
+        // 2. Nos suscribimos a la nueva y pintamos su munición actual
+        if (weapon != null)
+        {
+            weapon.AmmoUpdate += UpdateAmmo;
+            UpdateAmmo(weapon.Ammo, weapon.AmmoInMagazine); // Usa tus propiedades de Weapon
+        }
     }
 
     
