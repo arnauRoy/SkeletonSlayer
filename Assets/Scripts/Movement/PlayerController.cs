@@ -30,7 +30,7 @@ public class PlayerController : MonoBehaviour
     private bool requestJump;
 
     [Header("Weapons")] 
-    private Weapon weapon;
+    private WeaponHolder weapon;
 
     [SerializeField] private GameObject grenade;
     [SerializeField] private float throwGrenadeForce=10f;
@@ -44,7 +44,7 @@ public class PlayerController : MonoBehaviour
     {
         movement = GetComponent<Movement>();
         look = GetComponent<Look>();
-        weapon= GetComponentInChildren<Weapon>();
+        weapon= GetComponentInChildren<WeaponHolder>();
     }
 
     private void Start()
@@ -125,10 +125,10 @@ public class PlayerController : MonoBehaviour
         if (weapon != null)
         {
             if (rechargeAction.action != null && rechargeAction.action.WasPressedThisFrame())
-                weapon.Recharge();
+                weapon.CurrentWeapon.Recharge();
 
             if (shootAction.action != null && shootAction.action.IsPressed())
-                weapon.Shoot();
+                weapon.CurrentWeapon.Shoot();
         }
     }
 

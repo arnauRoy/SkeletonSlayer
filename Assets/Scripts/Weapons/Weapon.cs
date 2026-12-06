@@ -51,8 +51,9 @@ public class Weapon : MonoBehaviour
 
     void Awake()
     {
-        owner=GetComponentInParent<Entity>();
-        weaponAnimator=GetComponent<WeaponAnimator>();
+        if(owner==null)owner=GetComponentInParent<Entity>();
+        if(weaponAnimator==null)weaponAnimator=GetComponent<WeaponAnimator>();
+        if (origin==null)origin=GetComponentInParent<Camera>().transform;
     }
     private void ShowAmmoEvent(int ammo, int ammoInMagazine)
     {
