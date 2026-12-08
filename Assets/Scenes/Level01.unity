@@ -996,6 +996,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: 264414c28ea0fbb41b924fd17d9228b3, type: 3}
+--- !u!1 &30458445 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5533328693917269245, guid: fa864bfa504c6b62dbd20ae73fc3ceb3, type: 3}
+  m_PrefabInstance: {fileID: 509597228}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &30825198
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11081,6 +11086,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2034976239}
     m_Modifications:
+    - target: {fileID: 3577773778563783178, guid: fa864bfa504c6b62dbd20ae73fc3ceb3, type: 3}
+      propertyPath: owner
+      value: 
+      objectReference: {fileID: 1947051679}
+    - target: {fileID: 3577773778563783178, guid: fa864bfa504c6b62dbd20ae73fc3ceb3, type: 3}
+      propertyPath: origin
+      value: 
+      objectReference: {fileID: 1816019695}
     - target: {fileID: 5533328693917269245, guid: fa864bfa504c6b62dbd20ae73fc3ceb3, type: 3}
       propertyPath: m_Name
       value: M1911 Handgun_Black (Shooting)
@@ -36888,6 +36901,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -8256052390180630127, guid: b77da4f016c6e22418c989a19bf3ba6c, type: 3}
+--- !u!4 &1816019695 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6773364278774678250, guid: 07b176f19a7b45447893ce5ab468919f, type: 3}
+  m_PrefabInstance: {fileID: 95414699}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1819117641 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6624156629378501985, guid: d4ac75e80b2c5b4049e87bf2ad02d901, type: 3}
@@ -39906,7 +39924,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponHolder
   weaponSocket: {fileID: 2034976239}
   startingWeaponPrefab: {fileID: 5533328693917269245, guid: fa864bfa504c6b62dbd20ae73fc3ceb3, type: 3}
-  currentPrefabWeapon: {fileID: 0}
+  currentPrefabWeapon: {fileID: 30458445}
 --- !u!1001 &2037930222
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -338,6 +338,10 @@ MonoBehaviour:
   movementSpeed: 5
   sprintSpeed: 7
   jumpSpeed: 5
+  groundAcceleration: 60
+  groundDeceleration: 50
+  airAcceleration: 15
+  airDeceleration: 5
 --- !u!114 &955341714870907105
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -374,6 +378,7 @@ MonoBehaviour:
   shootAction: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   rechargeAction: {fileID: 8328029124469748825, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   throwGrenadeAction: {fileID: 532699946766962756, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  weaponHolder: {fileID: 0}
   grenade: {fileID: 966233753764215072, guid: 7cf82651d9b7e6c7a93f983f21fa80cc, type: 3}
   throwGrenadeForce: 10
   holderGrenade: {fileID: 8210648635766992422}
@@ -394,6 +399,7 @@ MonoBehaviour:
   maxHealth: 100
   maxShield: 100
   shield: 100
+  team: 0
 --- !u!1 &6453052775639065360
 GameObject:
   m_ObjectHideFlags: 0
